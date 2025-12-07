@@ -87,14 +87,13 @@ const Subscriptionpage=()=>{
           <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white p-8 rounded-xl mb-8">
             <h2 className="text-3xl font-bold">Premium Plan</h2>
             <p className="text-6xl font-bold my-4">₹499</p>
-            <p className="text-xl">One-time payment • Lifetime Access</p>
+            <p className="text-xl">One-time payment</p>
           </div>
 
           <ul className="text-left text-gray-700 mb-8 space-y-3">
-            <li>Exclusive Dashboard</li>
+            <li>Premium Dashboard</li>
             <li>Premium Badge</li>
             <li>No Ads</li>
-            <li>Priority Support</li>
           </ul>
 
           <button
