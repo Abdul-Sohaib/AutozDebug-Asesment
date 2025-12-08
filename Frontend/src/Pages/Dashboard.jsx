@@ -41,7 +41,7 @@ const Dashboard = () => {
       <h1 className="text-4xl font-bold text-center mb-10 text-blue-700">
         Welcome back, {user?.name}!
       </h1>
-      <div className="flex w-full justify-between items-center">
+      <div className="flex flex-row w-full justify-between items-center xs:flex-col">
       <div className="p-10 rounded-lg  flex flex-col">
         <h2 className="text-2xl font-semibold mb-4 underline">Your Profile</h2>
         <p><strong>Name:</strong> {profile?.name}</p>
