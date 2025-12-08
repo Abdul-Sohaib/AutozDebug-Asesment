@@ -10,11 +10,22 @@ dotenv.config();
 connectDB();
 
 const app=express();
+const allowedOrigins = process.env.NODE_ENV === 'production' 
+    ? [process.env.FRONTEND_URL] 
+    : ['http://localhost:5173'];
 app.use(cors({
-    origin:['http://localhost:5173','https://autozdebug-assesment.netlify.app','https://autoz-debug-asesment.vercel.app'],
-    credentials:true,
-    methods:['GET','POST','PUT','DELETE'],
-  allowedHeaders:['Content-Type','Authorization'],
+    origin: function (origin, callback) {
+        if (!origin) return callback(null, true);
+        
+        if (allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 app.options('*', cors());
 app.use(express.json());
