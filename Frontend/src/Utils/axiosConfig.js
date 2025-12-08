@@ -1,6 +1,6 @@
 import axios from 'axios';
 const API=axios.create({
-  baseURL:import.meta.env.VITE_API_URL || 'https://autoz-debug-asesment.vercel.app/',});
+  baseURL:import.meta.env.VITE_API_URL || 'https://autoz-debug-asesment.vercel.app/api',});
 
 API.interceptors.request.use((config)=>{
     const token=localStorage.getItem('token');
