@@ -75,22 +75,22 @@ const Subscriptionpage=()=>{
 
 }    
   return (
-    <div className="max-w-2xl mx-auto mt-20 p-10 bg-white rounded-2xl shadow-2xl text-center">
-      <h1 className="text-4xl font-bold mb-8 text-gray-800">Go Premium</h1>
+    <div className="max-w-xl flex justify-center items-center flex-col mx-auto mt-5 p-10 bg-white border-2 border-black rounded-2xl shadow-2xl text-center">
+      <h1 className="text-2xl font-bold mb-8 text-black">Go Premium</h1>
 
       {user?.isSubscribed ? (
-        <div className="text-2xl text-green-600 font-bold">
+        <div className="text-xl text-green-600 font-bold">
           You are already a Premium Member!
         </div>
       ) : (
         <>
-          <div className="bg-gradient-to-r from-purple-500 to-pink-500 text-white p-8 rounded-xl mb-8">
-            <h2 className="text-3xl font-bold">Premium Plan</h2>
-            <p className="text-6xl font-bold my-4">₹499</p>
-            <p className="text-xl">One-time payment</p>
+          <div className="bg-blue-600 text-white p-4 rounded-xl mb-8 w-full">
+            <h2 className="text-1xl font-bold">Premium Plan</h2>
+            <p className="text-3xl font-bold my-4">₹499</p>
+            <p className="text-lg">One-time payment</p>
           </div>
 
-          <ul className="text-left text-gray-700 mb-8 space-y-3">
+          <ul className="text-left flex flex-col items-start w-full text-black mb-8 space-y-3">
             <li>Premium Dashboard</li>
             <li>Premium Badge</li>
             <li>No Ads</li>
@@ -99,7 +99,7 @@ const Subscriptionpage=()=>{
           <button
             onClick={handlePayment}
             disabled={loading}
-            className="w-full bg-gradient-to-r from-green-500 to-teal-600 text-white py-4 text-xl font-bold rounded-lg hover:from-green-600 hover:to-teal-700 disabled:opacity-50"
+            className="w-full bg-blue-600 text-white py-4 px-3 text-lg font-bold rounded-lg hover:bg-blue-700 disabled:opacity-50"
           >
             {loading ? 'Processing...' : 'Buy Premium Now'}
           </button>

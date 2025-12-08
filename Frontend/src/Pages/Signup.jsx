@@ -22,7 +22,7 @@ const Signup = () => {
         }
     }
   return (
-    <div className="max-w-md mx-auto mt-16 bg-white p-8 rounded-xl shadow-lg">
+    <div className="max-w-md mx-auto mt-16 bg-white border-2 border-black p-8 rounded-xl shadow-lg">
       <h2 className="text-3xl font-bold text-center mb-8">Create Account</h2>
       {error && <p className="text-red-500 text-center mb-4">{error}</p>}
       <form onSubmit={handelSubmit}>
