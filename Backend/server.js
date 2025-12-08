@@ -10,27 +10,20 @@ connectDB();
 
 const app = express();
 
-// More permissive CORS for Vercel serverless
+
 const allowedOrigins = [
     'http://localhost:5173',
     'http://localhost:5174',
     'https://autozdebug-assesment.netlify.app',
     'https://autoz-debug-asesment.vercel.app',
-    'https://autoz-debug-asesment-8kbml1p7z-abdul-sohaibs-projects.vercel.app', // Preview deployments
+    'https://autoz-debug-asesment-8kbml1p7z-abdul-sohaibs-projects.vercel.app',
 ];
 
 app.use(cors({
     origin: function (origin, callback) {
-        // Allow requests with no origin (mobile apps, Postman, server-to-server)
-        if (!origin) {
-            return callback(null, true);
-        }
-        
-        // Check if origin is in allowed list or is a Vercel preview URL
         if (allowedOrigins.includes(origin) || origin.includes('vercel.app')) {
             return callback(null, true);
         }
-        
         console.log('Blocked origin:', origin);
         return callback(new Error('Not allowed by CORS'));
     },
